@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Wednesday 🌅</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Quicksand:wght@400;500;600;700&display=swap");
+
+      :root {
+        --ink: #2c2043;
+        --gold: #e8a758;
+        --gold-soft: #f3c98a;
+        --blush: #e9a9c4;
+        --lavender: #b79ae0;
+        --plum: #4a3b6b;
+        --midnight: #211735;
+        --cream: #fff7ec;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Quicksand", sans-serif;
+        color: var(--ink);
+        background: var(--cream);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Fraunces", serif;
+      }
+
+      .script {
+        font-family: "Caveat", cursive;
+      }
+
+      /* ---------- traveling sun/moon arc ---------- */
+      #sky-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+      }
+      #celestial {
+        position: absolute;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        left: 50%;
+        top: 8%;
+        transform: translate(-50%, 0);
+        background: radial-gradient(
+          circle at 35% 30%,
+          #fff6da,
+          var(--gold) 70%
+        );
+        box-shadow: 0 0 40px 12px rgba(232, 167, 88, 0.55);
+        transition:
+          top 0.3s ease,
+          left 0.3s ease,
+          background 1s ease,
+          box-shadow 1s ease;
+      }
+
+      section {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 6rem 1.5rem;
+        text-align: center;
+        z-index: 1;
+        transition: background 1.2s ease;
+      }
+
+      /* ---------- HERO ---------- */
+      #hero {
+        background: linear-gradient(
+          180deg,
+          #fff2df 0%,
+          #ffe3c2 55%,
+          #f6c9a8 100%
+        );
+      }
+      .eyebrow {
+        font-family: "Caveat", cursive;
+        font-size: 1.6rem;
+        color: var(--gold);
+        letter-spacing: 1px;
+        margin-bottom: 0.5rem;
+        opacity: 0;
+        animation: rise 0.8s ease forwards 0.1s;
+      }
+      #hero h1 {
+        font-size: clamp(2.4rem, 7vw, 4.6rem);
+        font-weight: 600;
+        line-height: 1.08;
+        max-width: 16ch;
+        opacity: 0;
+        animation: rise 0.9s ease forwards 0.3s;
+      }
+      #hero h1 em {
+        font-style: italic;
+        font-weight: 400;
+      }
+      #hero h1 .nickname {
+        font-family: "Caveat", cursive;
+        font-weight: 500;
+        font-size: 0.55em;
+        color: #a15b2a;
+        display: inline-block;
+        margin-top: 0.2rem;
+      }
+      #hero .msg {
+        margin-top: 1.6rem;
+        max-width: 46ch;
+        font-size: 1.15rem;
+        line-height: 1.7;
+        color: #5a4a70;
+        opacity: 0;
+        animation: rise 0.9s ease forwards 0.55s;
+      }
+      #hero .name-tag {
+        margin-top: 2.2rem;
+        font-family: "Caveat", cursive;
+        font-size: 2rem;
+        color: var(--ink);
+        opacity: 0;
+        animation: rise 0.9s ease forwards 0.8s;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .scroll-hint {
+        position: absolute;
+        bottom: 2.2rem;
+        font-size: 0.85rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #8a6f4a;
+        animation: bob 2.2s ease-in-out infinite;
+      }
+      @keyframes bob {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(8px);
+        }
+      }
+
+      /* floating hearts in hero */
+      .float-heart {
+        position: absolute;
+        font-size: 1.2rem;
+        opacity: 0.55;
+        animation: floatUp linear infinite;
+        color: var(--blush);
+      }
+      @keyframes floatUp {
+        from {
+          transform: translateY(10vh) scale(0.8);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.6;
+        }
+        90% {
+          opacity: 0.5;
+        }
+        to {
+          transform: translateY(-110vh) scale(1.1);
+          opacity: 0;
+        }
+      }
+
+      /* ---------- PLAN / TIMELINE ---------- */
+      #plan {
+        background: linear-gradient(
+          180deg,
+          #f6c9a8 0%,
+          #e6b3c4 45%,
+          #b79ae0 100%
+        );
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+      }
+      #plan .heading {
+        color: var(--ink);
+        margin-bottom: 0.5rem;
+        font-size: clamp(2rem, 5vw, 3rem);
+      }
+      #plan .subheading {
+        font-family: "Caveat", cursive;
+        font-size: 1.4rem;
+        color: #4a3b6b;
+        margin-bottom: 3.5rem;
+      }
+
+      .timeline {
+        position: relative;
+        width: 100%;
+        max-width: 640px;
+        display: flex;
+        flex-direction: column;
+        gap: 2.6rem;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 27px;
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        background: linear-gradient(
+          180deg,
+          rgba(74, 59, 107, 0.15),
+          rgba(74, 59, 107, 0.4)
+        );
+      }
+      .stop {
+        position: relative;
+        display: flex;
+        gap: 1.4rem;
+        align-items: flex-start;
+        text-align: left;
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.7s ease,
+          transform 0.7s ease;
+      }
+      .stop.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .stop .dot {
+        flex-shrink: 0;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--cream);
+        border: 2px solid var(--gold);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 14px rgba(74, 59, 107, 0.18);
+        z-index: 1;
+      }
+      .stop .card {
+        background: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(6px);
+        border-radius: 18px;
+        padding: 1.2rem 1.4rem;
+        flex: 1;
+        box-shadow: 0 6px 20px rgba(74, 59, 107, 0.12);
+      }
+      .stop .time {
+        font-family: "Caveat", cursive;
+        font-size: 1.3rem;
+        color: #a15b2a;
+        font-weight: 700;
+      }
+      .stop h3 {
+        font-size: 1.3rem;
+        margin: 0.15rem 0 0.35rem;
+      }
+      .stop p {
+        font-size: 0.96rem;
+        line-height: 1.55;
+        color: #4a3b6b;
+      }
+      .badge {
+        display: inline-block;
+        margin-top: 0.6rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        background: var(--gold-soft);
+        color: #5a3a12;
+        padding: 0.25rem 0.6rem;
+        border-radius: 999px;
+        font-family: "Quicksand", sans-serif;
+        font-weight: 600;
+      }
+
+      /* ---------- EXTRAS ---------- */
+      #extras {
+        background: linear-gradient(
+          180deg,
+          var(--lavender) 0%,
+          var(--plum) 60%,
+          #352a54 100%
+        );
+        color: #f3ecff;
+      }
+      #extras .heading {
+        color: #fff;
+      }
+      #extras .subheading {
+        font-family: "Caveat", cursive;
+        font-size: 1.4rem;
+        color: #e6d9ff;
+        margin-bottom: 3rem;
+      }
+      .extras-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.6rem;
+        max-width: 780px;
+        width: 100%;
+      }
+      .extra-card {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 20px;
+        padding: 1.8rem 1.5rem;
+        text-align: left;
+        transition:
+          transform 0.35s ease,
+          background 0.35s ease;
+      }
+      .extra-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 255, 0.13);
+      }
+      .extra-card .icon {
+        font-size: 1.9rem;
+        margin-bottom: 0.6rem;
+        display: block;
+      }
+      .duck-mascot {
+        margin-bottom: 0.6rem;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+      }
+      .extra-card h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: #fff;
+      }
+      .extra-card p {
+        font-size: 0.92rem;
+        line-height: 1.6;
+        color: #dcd0f5;
+      }
+      .wink {
+        font-family: "Caveat", cursive;
+        font-size: 1.1rem;
+        color: var(--gold-soft);
+        display: block;
+        margin-top: 0.6rem;
+      }
+
+      /* ---------- CLOSING ---------- */
+      #closing {
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          #2d2350 0%,
+          var(--midnight) 60%,
+          #181026 100%
+        );
+        color: #f3ecff;
+        overflow: hidden;
+      }
+      .stars {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+      }
+      .star {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: #fff;
+        border-radius: 50%;
+        opacity: 0.7;
+        animation: twinkle 3s ease-in-out infinite;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.2;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      #closing h2 {
+        font-size: clamp(1.9rem, 5vw, 2.8rem);
+        z-index: 1;
+        margin-bottom: 1rem;
+      }
+      #closing .msg2 {
+        max-width: 46ch;
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: #d6c9f0;
+        z-index: 1;
+        margin-bottom: 2.4rem;
+      }
+
+      .countdown {
+        display: flex;
+        gap: 1.1rem;
+        z-index: 1;
+        margin-bottom: 2.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .countdown .unit {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: 1rem 1.2rem;
+        min-width: 78px;
+      }
+      .countdown .num {
+        font-family: "Fraunces", serif;
+        font-size: 1.9rem;
+        font-weight: 600;
+      }
+      .countdown .label {
+        font-size: 0.7rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: #b9a9dd;
+        margin-top: 0.2rem;
+      }
+
+      .sign-off {
+        font-family: "Caveat", cursive;
+        font-size: 1.7rem;
+        color: var(--gold-soft);
+        z-index: 1;
+      }
+
+      @media (max-width: 480px) {
+        .stop {
+          gap: 1rem;
+        }
+        .stop .dot {
+          width: 46px;
+          height: 46px;
+          font-size: 1.2rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="sky-track"><div id="celestial"></div></div>
+
+    <!-- HERO -->
+    <section id="hero">
+      <div class="eyebrow">Wednesday, it's your day</div>
+      <h1>
+        Happy Birthday, <em>Omnity</em><br /><span class="nickname"
+          >(my cutie daisy duckie)</span
+        >
+        🐥🎂
+      </h1>
+      <p class="msg">
+        I planned out your whole day. Nothing crazy, just the stuff I know
+        you'll actually enjoy, and enough time for us to just be us. Come find
+        me at 1:30 PM, scroll down to see the rest.
+      </p>
+      <div class="name-tag">love you, see you at 1:30 PM ♡</div>
+      <div class="scroll-hint">scroll ↓</div>
+    </section>
+
+    <!-- THE PLAN -->
+    <section id="plan">
+      <h2 class="heading">The Plan</h2>
+      <div class="subheading">here's how today's gonna go</div>
+      <div class="timeline">
+        <div class="stop">
+          <div class="dot">💄</div>
+          <div class="card">
+            <div class="time">1:30 PM</div>
+            <h3>Get ready</h3>
+            <p>
+              Take your time getting ready, I'll be there waiting, probably just
+              staring at you the whole time honestly.
+            </p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="dot">🎁</div>
+          <div class="card">
+            <div class="time">right after</div>
+            <h3>Gift time</h3>
+            <p>
+              I got you something, and yeah I'm definitely taking way too many
+              pictures of you opening it. Get ready for that.
+            </p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="dot">🎬</div>
+          <div class="card">
+            <div class="time">3:30 PM</div>
+            <h3>The Odyssey</h3>
+            <p>
+              We've been talking about this movie for months, finally happening.
+            </p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="dot">📸</div>
+          <div class="card">
+            <div class="time">after the movie</div>
+            <h3>A printed photo</h3>
+            <p>
+              Cuz why not. One photo from today, printed out, something real you
+              can actually hold onto.
+            </p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="dot">🍽️</div>
+          <div class="card">
+            <div class="time">dinner</div>
+            <h3>Your call</h3>
+            <p>Wherever you're craving, it's your birthday, you pick.</p>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="dot">🏁</div>
+          <div class="card">
+            <div class="time">go-karting</div>
+            <h3>AutoVroom</h3>
+            <p>
+              We're racing. I might let you win this time, we'll see how
+              competitive I get once I'm behind the wheel.
+            </p>
+            <span class="badge">winner: TBD 😉</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXTRAS -->
+    <section id="extras">
+      <h2 class="heading">A couple extras</h2>
+      <div class="subheading">a little bonus, just for you</div>
+      <div class="extras-grid">
+        <div class="extra-card">
+          <span class="icon">🏎️💨</span>
+          <h3>Official race rules</h3>
+          <p>
+            Nobody really loses today, but only one of us gets to brag about it
+            after. I'll try to make it look convincing.
+          </p>
+          <span class="wink">I might let you win this time 😉</span>
+        </div>
+        <div class="extra-card">
+          <span class="icon">🎞️</span>
+          <h3>The keepsake photo</h3>
+          <p>
+            Getting one photo from today printed, just something small you can
+            actually keep, not just another camera roll photo.
+          </p>
+        </div>
+        <div class="extra-card">
+          <span class="icon">💌</span>
+          <h3>After dinner</h3>
+          <p>
+            No plan for after, just whatever we feel like. Honestly that's
+            usually my favorite part anyway.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING -->
+    <section id="closing">
+      <div class="stars" id="stars"></div>
+      <h2>Counting down</h2>
+      <p class="msg2">
+        Picked every part of this day thinking about stuff you actually like.
+        Can't wait for Wednesday, honestly.
+      </p>
+      <div class="countdown" id="countdown">
+        <div class="unit">
+          <div class="num" id="cd-d">00</div>
+          <div class="label">days</div>
+        </div>
+        <div class="unit">
+          <div class="num" id="cd-h">00</div>
+          <div class="label">hours</div>
+        </div>
+        <div class="unit">
+          <div class="num" id="cd-m">00</div>
+          <div class="label">min</div>
+        </div>
+        <div class="unit">
+          <div class="num" id="cd-s">00</div>
+          <div class="label">sec</div>
+        </div>
+      </div>
+      <div class="sign-off">see you at 1:30 PM ♡</div>
+    </section>
+
+    <script>
+      // ---- traveling sun -> moon along the page ----
+      const celestial = document.getElementById("celestial");
+      const sections = ["hero", "plan", "extras", "closing"].map((id) =>
+        document.getElementById(id),
+      );
+
+      function updateCelestial() {
+        const scrollY = window.scrollY;
+        const docHeight = document.body.scrollHeight - window.innerHeight;
+        const progress = Math.min(Math.max(scrollY / docHeight, 0), 1);
+
+        // arc path: left sweeps 15% -> 85% -> 50%, top dips like a sun arc then rises as moon at night
+        const left = 15 + Math.sin(progress * Math.PI) * 70;
+        const top = 8 + (1 - Math.sin(progress * Math.PI + 0.3)) * 34;
+
+        celestial.style.left = left + "%";
+        celestial.style.top = top + "%";
+
+        // color shifts: gold sun -> blush -> lavender moon -> pale night moon
+        if (progress < 0.33) {
+          celestial.style.background =
+            "radial-gradient(circle at 35% 30%, #fff6da, #e8a758 70%)";
+          celestial.style.boxShadow = "0 0 40px 12px rgba(232,167,88,0.55)";
+        } else if (progress < 0.66) {
+          celestial.style.background =
+            "radial-gradient(circle at 35% 30%, #fff0f6, #e9a9c4 70%)";
+          celestial.style.boxShadow = "0 0 40px 12px rgba(233,169,196,0.5)";
+        } else {
+          celestial.style.background =
+            "radial-gradient(circle at 35% 30%, #f4f1ff, #c9c1ea 70%)";
+          celestial.style.boxShadow = "0 0 34px 12px rgba(201,193,234,0.55)";
+        }
+      }
+      window.addEventListener("scroll", updateCelestial);
+      updateCelestial();
+
+      // ---- reveal timeline stops on scroll ----
+      const stops = document.querySelectorAll(".stop");
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("in-view");
+          });
+        },
+        { threshold: 0.25 },
+      );
+      stops.forEach((s) => io.observe(s));
+
+      // ---- floating hearts in hero ----
+      const hero = document.getElementById("hero");
+      const heartEmojis = ["♡", "✦", "♥"];
+      for (let i = 0; i < 10; i++) {
+        const h = document.createElement("div");
+        h.className = "float-heart";
+        h.textContent =
+          heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        h.style.left = Math.random() * 100 + "%";
+        h.style.animationDuration = 9 + Math.random() * 8 + "s";
+        h.style.animationDelay = Math.random() * 10 + "s";
+        h.style.fontSize = 0.9 + Math.random() * 1 + "rem";
+        hero.appendChild(h);
+      }
+
+      // ---- stars in closing ----
+      const starsWrap = document.getElementById("stars");
+      for (let i = 0; i < 60; i++) {
+        const s = document.createElement("div");
+        s.className = "star";
+        s.style.left = Math.random() * 100 + "%";
+        s.style.top = Math.random() * 100 + "%";
+        s.style.animationDelay = Math.random() * 3 + "s";
+        starsWrap.appendChild(s);
+      }
+
+      // ---- countdown to next Wednesday 1:30 PM ----
+      function getNextWednesday130() {
+        const now = new Date();
+        const target = new Date(now);
+        target.setHours(13, 30, 0, 0);
+        let day = target.getDay(); // 0 Sun ... 3 Wed
+        let diff = (3 - day + 7) % 7;
+        if (diff === 0 && target <= now) diff = 7;
+        target.setDate(target.getDate() + diff);
+        return target;
+      }
+      const targetDate = getNextWednesday130();
+
+      function tick() {
+        const now = new Date();
+        let diff = Math.max(0, targetDate - now);
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+        document.getElementById("cd-d").textContent = String(d).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("cd-h").textContent = String(h).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("cd-m").textContent = String(m).padStart(
+          2,
+          "0",
+        );
+        document.getElementById("cd-s").textContent = String(s).padStart(
+          2,
+          "0",
+        );
+      }
+      tick();
+      setInterval(tick, 1000);
+    </script>
+  </body>
+</html>
